@@ -21,9 +21,36 @@
     instagram:
       '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/>' +
       '<circle cx="12" cy="12" r="3.8"/>' +
-      '<circle class="fill" cx="17.2" cy="6.8" r=".9"/>'
+      '<circle class="fill" cx="17.2" cy="6.8" r=".9"/>',
+    youtubeMusic:
+      '<circle cx="12" cy="12" r="10"/>' +
+      '<circle cx="12" cy="12" r="5.5"/>' +
+      '<path class="fill" d="M10.6 9.6v4.8l4-2.4z"/>',
+    appleMusic:
+      '<rect x="2.5" y="2.5" width="19" height="19" rx="5"/>' +
+      '<path d="M10.2 15.6V8.2l5.8-1.3v7.2"/>' +
+      '<circle cx="8.7" cy="15.6" r="1.5"/>' +
+      '<circle cx="14.5" cy="14.1" r="1.5"/>',
+    tidal:
+      '<path d="M6 6l3 3-3 3-3-3z"/>' +
+      '<path d="M12 6l3 3-3 3-3-3z"/>' +
+      '<path d="M18 6l3 3-3 3-3-3z"/>' +
+      '<path d="M12 12l3 3-3 3-3-3z"/>',
+    deezer:
+      '<path d="M3.5 19.5v-2.5"/>' +
+      '<path d="M7.75 19.5v-5.5"/>' +
+      '<path d="M12 19.5v-9"/>' +
+      '<path d="M16.25 19.5v-6.5"/>' +
+      '<path d="M20.5 19.5v-14"/>'
   };
-  var NAMES = { spotify: "Spotify", youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram" };
+  var NAMES = {
+    spotify: "Spotify", youtube: "YouTube", youtubeMusic: "YouTube Music", appleMusic: "Apple Music",
+    tidal: "Tidal", deezer: "Deezer", tiktok: "TikTok", instagram: "Instagram"
+  };
+  // Kolejność platform w stopce
+  var FOOTER_ORDER = ["spotify", "youtube", "youtubeMusic", "appleMusic", "tidal", "deezer", "tiktok", "instagram"];
+  // Przyimek w aria-label: „na” dla serwisów społecznościowych, „w” dla muzycznych
+  function prep(k) { return k === "tiktok" || k === "instagram" ? "na " : "w "; }
 
   function svg(name) {
     return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICONS[name] + "</svg>";
@@ -152,19 +179,28 @@
     }).join("");
   }
 
+  var listenMore = document.querySelector("[data-listen-more]");
+  if (listenMore) {
+    listenMore.innerHTML = ["youtubeMusic", "appleMusic", "tidal", "deezer"].filter(function (k) { return hasLink(artist[k]); })
+      .map(function (k) {
+        return '<a class="listen__small" href="' + esc(artist[k].trim()) + '" target="_blank" rel="noopener" aria-label="Tyndalla ' +
+          prep(k) + NAMES[k] + '">' + svg(k) + "<span>" + NAMES[k] + "</span></a>";
+      }).join("");
+  }
+
   var listenSocial = document.querySelector("[data-listen-social]");
   if (listenSocial) {
     listenSocial.innerHTML = ["tiktok", "instagram"].filter(function (k) { return hasLink(artist[k]); })
-      .map(function (k) { return iconLink(k, artist[k], "Tyndalla na " + NAMES[k]); }).join("");
+      .map(function (k) { return iconLink(k, artist[k], "Tyndalla " + prep(k) + NAMES[k]); }).join("");
   }
 
   /* ---------- Stopka ---------- */
 
   var footer = document.querySelector("[data-footer-links]");
   if (footer) {
-    var fl = ["spotify", "youtube", "tiktok", "instagram"].filter(function (k) { return hasLink(artist[k]); });
+    var fl = FOOTER_ORDER.filter(function (k) { return hasLink(artist[k]); });
     footer.innerHTML = fl.map(function (k) {
-      return iconLink(k, artist[k], "Tyndalla " + (k === "spotify" || k === "youtube" ? "w " : "na ") + NAMES[k]);
+      return iconLink(k, artist[k], "Tyndalla " + prep(k) + NAMES[k]);
     }).join("");
     if (!fl.length) footer.hidden = true;
   }

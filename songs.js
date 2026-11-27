@@ -8,12 +8,22 @@
    • Linki wklejaj w całości, razem z "https://".
    • Pusty link ("") = ikona nie zostanie wyświetlona.
    • Kolejność utworów na stronie = kolejność w tablicy SONGS.
+
+   Klucze ARTIST_LINKS:
+     spotify, youtube        – duże przyciski w sekcji „Słuchaj” i stopka
+     youtubeMusic, appleMusic,
+     tidal, deezer           – rząd mniejszych ikon w „Słuchaj” i stopka
+     tiktok, instagram       – małe ikony social w „Słuchaj” i stopka
    ========================================================================= */
 
 /* Profile artysty — sekcja „Słuchaj” i stopka */
 const ARTIST_LINKS = {
-  spotify: "",    // link do profilu artysty na Spotify
-  youtube: "",    // link do kanału YouTube
+  spotify:      "https://open.spotify.com/artist/0JGFNoeDqnC3AvwaSuo7g8",      // profil artysty na Spotify
+  youtube:      "https://www.youtube.com/@tyndalla",                           // kanał YouTube
+  youtubeMusic: "https://music.youtube.com/channel/UCsPyuC9DOL0tX9XxvUhuzqQ",  // profil w YouTube Music
+  appleMusic:   "https://music.apple.com/pl/artist/tyndalla/6834939927",       // profil w Apple Music
+  tidal:        "https://tidal.com/artist/tyndalla/90215708",                  // profil w Tidal
+  deezer:       "https://www.deezer.com/artist/428366641",                     // profil w Deezer
   tiktok: "",     // link do profilu TikTok
   instagram: ""   // link do profilu Instagram
 };
@@ -28,8 +38,8 @@ const ALBUM = {
 
 /* Utwory — w kolejności na płycie */
 const SONGS = [
-  { title: "Spirala",         releaseDate: "2026-11-27", spotify: "", youtube: "" },
-  { title: "Lepsze jutro",    releaseDate: "2026-11-27", spotify: "", youtube: "" },
+  { title: "Spirala",         releaseDate: "2026-11-27", spotify: "https://open.spotify.com/track/2rcVaGHnjRom3LKlYak6cn", youtube: "https://www.youtube.com/watch?v=-OW7C6OevY4" },
+  { title: "Lepsze jutro",    releaseDate: "2026-11-27", spotify: "https://open.spotify.com/track/1ceauCKpi6QPcYNCYRkhlF", youtube: "https://www.youtube.com/watch?v=OGi4yHfBgeQ" },
   { title: "Od Zet do Alfy",  releaseDate: "2026-12-04", spotify: "", youtube: "" },
   { title: "Wyprzedzić świt", releaseDate: "2026-12-11", spotify: "", youtube: "" },
   { title: "Zawsze obok",     releaseDate: "2026-12-18", spotify: "", youtube: "" },

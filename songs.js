@@ -40,7 +40,7 @@ const ALBUM = {
 const SONGS = [
   { title: "Spirala",         releaseDate: "2026-11-27", spotify: "https://open.spotify.com/track/2rcVaGHnjRom3LKlYak6cn", youtube: "https://www.youtube.com/watch?v=-OW7C6OevY4" },
   { title: "Lepsze jutro",    releaseDate: "2026-11-27", spotify: "https://open.spotify.com/track/1ceauCKpi6QPcYNCYRkhlF", youtube: "https://www.youtube.com/watch?v=OGi4yHfBgeQ" },
-  { title: "Od Zet do Alfy",  releaseDate: "2026-12-04", spotify: "", youtube: "" },
+  { title: "Od Zet do Alfy",  releaseDate: "2026-12-04", spotify: "https://open.spotify.com/track/2rHwVoYQPdqTCb9tLtkM8e", youtube: "https://www.youtube.com/watch?v=QI2U0mA1lwA" },
   { title: "Wyprzedzić świt", releaseDate: "2026-12-11", spotify: "", youtube: "" },
   { title: "Zawsze obok",     releaseDate: "2026-12-18", spotify: "", youtube: "" },
   { title: "Klepsydra",       releaseDate: "2026-12-25", spotify: "", youtube: "" },

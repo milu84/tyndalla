@@ -24,8 +24,8 @@ const ARTIST_LINKS = {
   appleMusic:   "https://music.apple.com/pl/artist/tyndalla/6834939927",       // profil w Apple Music
   tidal:        "https://tidal.com/artist/tyndalla/90215708",                  // profil w Tidal
   deezer:       "https://www.deezer.com/artist/428366641",                     // profil w Deezer
-  tiktok: "",     // link do profilu TikTok
-  instagram: ""   // link do profilu Instagram
+  tiktok:       "https://www.tiktok.com/@tyndalla",                            // profil TikTok
+  instagram:    "https://www.instagram.com/tyndalla.music/"                    // profil Instagram
 };
 
 /* Album — sekcja „Cisza pęka” */
@@ -42,8 +42,8 @@ const SONGS = [
   { title: "Lepsze jutro",    releaseDate: "2026-11-27", spotify: "https://open.spotify.com/track/1ceauCKpi6QPcYNCYRkhlF", youtube: "https://www.youtube.com/watch?v=OGi4yHfBgeQ" },
   { title: "Od Zet do Alfy",  releaseDate: "2026-12-04", spotify: "https://open.spotify.com/track/2rHwVoYQPdqTCb9tLtkM8e", youtube: "https://www.youtube.com/watch?v=QI2U0mA1lwA" },
   { title: "Wyprzedzić świt", releaseDate: "2026-12-11", spotify: "https://open.spotify.com/track/35b22QoSvPNydRskEh2o76", youtube: "https://www.youtube.com/watch?v=L3nRglAVHHo" },
-  { title: "Zawsze obok",     releaseDate: "2026-12-18", spotify: "", youtube: "" },
-  { title: "Klepsydra",       releaseDate: "2026-12-25", spotify: "", youtube: "" },
-  { title: "42195",           releaseDate: "2026-12-25", spotify: "", youtube: "" },
-  { title: "Cisza pęka",      releaseDate: "2026-12-25", spotify: "", youtube: "" }
+  { title: "Zawsze obok",     releaseDate: "2026-12-18", spotify: "https://open.spotify.com/track/5Z21y6tiss7eotUZ45nwPb", youtube: "https://www.youtube.com/watch?v=7sBXqIIl-V4" },
+  { title: "Klepsydra",       releaseDate: "2026-12-25", spotify: "", youtube: "https://www.youtube.com/watch?v=y57em2BjGnY" },
+  { title: "42195",           releaseDate: "2026-12-25", spotify: "", youtube: "https://www.youtube.com/watch?v=lO4Yuwrnlkg" },
+  { title: "Cisza pęka",      releaseDate: "2026-12-25", spotify: "", youtube: "https://www.youtube.com/watch?v=ZaEKkE6mamw" }
 ];

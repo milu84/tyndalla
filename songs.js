@@ -8,6 +8,7 @@
    • Linki wklejaj w całości, razem z "https://".
    • Pusty link ("") = ikona nie zostanie wyświetlona.
    • Kolejność utworów na stronie = kolejność w tablicy SONGS.
+   • desc = krótki opis utworu w dymku po najechaniu na wiersz (pusty = brak dymka).
 
    Klucze ARTIST_LINKS:
      spotify, youtube        – duże przyciski w sekcji „Słuchaj” i stopka
@@ -38,12 +39,20 @@ const ALBUM = {
 
 /* Utwory — w kolejności na płycie */
 const SONGS = [
-  { title: "Spirala",         releaseDate: "2026-11-27", spotify: "https://open.spotify.com/track/2rcVaGHnjRom3LKlYak6cn", youtube: "https://www.youtube.com/watch?v=-OW7C6OevY4" },
-  { title: "Lepsze jutro",    releaseDate: "2026-11-27", spotify: "https://open.spotify.com/track/1ceauCKpi6QPcYNCYRkhlF", youtube: "https://www.youtube.com/watch?v=OGi4yHfBgeQ" },
-  { title: "Od Zet do Alfy",  releaseDate: "2026-12-04", spotify: "https://open.spotify.com/track/2rHwVoYQPdqTCb9tLtkM8e", youtube: "https://www.youtube.com/watch?v=QI2U0mA1lwA" },
-  { title: "Wyprzedzić świt", releaseDate: "2026-12-11", spotify: "https://open.spotify.com/track/35b22QoSvPNydRskEh2o76", youtube: "https://www.youtube.com/watch?v=L3nRglAVHHo" },
-  { title: "Zawsze obok",     releaseDate: "2026-12-18", spotify: "https://open.spotify.com/track/5Z21y6tiss7eotUZ45nwPb", youtube: "https://www.youtube.com/watch?v=7sBXqIIl-V4" },
-  { title: "Klepsydra",       releaseDate: "2026-12-25", spotify: "", youtube: "https://www.youtube.com/watch?v=y57em2BjGnY" },
-  { title: "42195",           releaseDate: "2026-12-25", spotify: "", youtube: "https://www.youtube.com/watch?v=lO4Yuwrnlkg" },
-  { title: "Cisza pęka",      releaseDate: "2026-12-25", spotify: "", youtube: "https://www.youtube.com/watch?v=ZaEKkE6mamw" }
+  { title: "Spirala",         releaseDate: "2026-11-27", spotify: "https://open.spotify.com/track/2rcVaGHnjRom3LKlYak6cn", youtube: "https://www.youtube.com/watch?v=-OW7C6OevY4",
+    desc: "Każdy kamień, którym rzucasz, wraca cięższy." },
+  { title: "Lepsze jutro",    releaseDate: "2026-11-27", spotify: "https://open.spotify.com/track/1ceauCKpi6QPcYNCYRkhlF", youtube: "https://www.youtube.com/watch?v=OGi4yHfBgeQ",
+    desc: "Bezsenna noc, pół życia za mną i jedno pytanie, które wciąż nie daje spać." },
+  { title: "Od Zet do Alfy",  releaseDate: "2026-12-04", spotify: "https://open.spotify.com/track/2rHwVoYQPdqTCb9tLtkM8e", youtube: "https://www.youtube.com/watch?v=QI2U0mA1lwA",
+    desc: "Tysiąc serc pod zdjęciem i nikt, kto zapyta, o czym marzysz." },
+  { title: "Wyprzedzić świt", releaseDate: "2026-12-11", spotify: "https://open.spotify.com/track/35b22QoSvPNydRskEh2o76", youtube: "https://www.youtube.com/watch?v=L3nRglAVHHo",
+    desc: "Kilka metrów światła w ciemności – i cały świat na końcu drogi." },
+  { title: "Zawsze obok",     releaseDate: "2026-12-18", spotify: "https://open.spotify.com/track/5Z21y6tiss7eotUZ45nwPb", youtube: "https://www.youtube.com/watch?v=7sBXqIIl-V4",
+    desc: "Są słowa, które przychodzą za późno. I obecność, która nie odchodzi." },
+  { title: "Klepsydra",       releaseDate: "2026-12-25", spotify: "", youtube: "https://www.youtube.com/watch?v=y57em2BjGnY",
+    desc: "Jedna sekunda na mokrym asfalcie i piasek, który zaczął spadać inaczej." },
+  { title: "42195",           releaseDate: "2026-12-25", spotify: "", youtube: "https://www.youtube.com/watch?v=lO4Yuwrnlkg",
+    desc: "Na starcie biegniesz nogami. Na mecie – tym, kim jesteś." },
+  { title: "Cisza pęka",      releaseDate: "2026-12-25", spotify: "", youtube: "https://www.youtube.com/watch?v=ZaEKkE6mamw",
+    desc: "Znam to „nic”. Sam je nosiłem." }
 ];

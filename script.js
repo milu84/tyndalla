@@ -153,10 +153,14 @@
       } else {
         links = '<span class="label">wkrótce</span>';
       }
+      var hasDesc = !!(s.desc && String(s.desc).trim());
+      var descId = "track-desc-" + (i + 1);
       return (
-        '<li class="' + cls + '">' +
+        '<li class="' + cls + (hasDesc ? " has-desc" : "") + '"' +
+          (hasDesc ? ' tabindex="0" aria-describedby="' + descId + '"' : "") + ">" +
           '<span class="track__num" aria-hidden="true">' + num + "</span>" +
           '<span class="track__title">' + esc(s.title) + "</span>" +
+          (hasDesc ? '<span class="track__desc" role="tooltip" id="' + descId + '">' + esc(s.desc) + "</span>" : "") +
           '<span class="track__meta">' +
             '<time class="track__date" datetime="' + esc(s.releaseDate || "") + '">' + esc(fmt(s.releaseDate || "")) + "</time>" +
             '<span class="track__links">' + links + "</span>" +
@@ -164,6 +168,20 @@
         "</li>"
       );
     }).join("");
+
+    // Dymek z opisem: najechanie myszą / fokus klawiatury (CSS), dotknięcie na ekranach dotykowych (JS).
+    list.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      var row = e.target.closest(".track.has-desc");
+      list.querySelectorAll(".track.is-open").forEach(function (r) { if (r !== row) r.classList.remove("is-open"); });
+      if (row) row.classList.toggle("is-open");
+    });
+    document.addEventListener("click", function (e) {
+      if (!list.contains(e.target)) list.querySelectorAll(".track.is-open").forEach(function (r) { r.classList.remove("is-open"); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") list.querySelectorAll(".track.is-open").forEach(function (r) { r.classList.remove("is-open"); });
+    });
   }
 
   /* ---------- Słuchaj ---------- */

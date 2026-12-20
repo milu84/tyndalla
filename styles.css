@@ -339,6 +339,70 @@ a { color: inherit; }
   .track__links { min-width: 92px; justify-content: flex-end; }
 }
 
+/* Dymek z krótkim opisem utworu */
+.track { position: relative; }
+.track.has-desc { cursor: default; }
+.track.has-desc:focus { outline: none; }
+.track.has-desc:focus-visible { outline: 1px solid var(--glow); outline-offset: -1px; }
+
+.track__desc {
+  position: absolute;
+  left: 3.1em;
+  bottom: calc(100% - 6px);
+  z-index: 5;
+  max-width: min(560px, calc(100vw - 2 * var(--gutter) - 3em));
+  padding: 10px 14px;
+  background: rgba(16, 15, 13, .97);
+  border: 1px solid rgba(232, 195, 138, .28);
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .55), 0 0 24px rgba(232, 195, 138, .08);
+  color: var(--fg);
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-style: italic;
+  font-size: .9rem;
+  line-height: 1.45;
+  letter-spacing: .02em;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s linear .3s;
+}
+.track__desc::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 100%;
+  width: 8px;
+  height: 8px;
+  background: rgba(16, 15, 13, .97);
+  border-right: 1px solid rgba(232, 195, 138, .28);
+  border-bottom: 1px solid rgba(232, 195, 138, .28);
+  transform: translateY(-4px) rotate(45deg);
+}
+.track.has-desc:hover,
+.track.has-desc:focus-within,
+.track.has-desc.is-open { z-index: 4; }
+.track.has-desc:hover .track__desc,
+.track.has-desc:focus-within .track__desc,
+.track.has-desc.is-open .track__desc {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s;
+}
+@media (hover: hover) {
+  .track.has-desc:hover { background-color: rgba(244, 241, 234, .025); }
+}
+@media (min-width: 640px) {
+  .track__desc { left: calc(3em + 20px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track__desc { transition: none; transform: none; }
+}
+
 /* ---------- Ikony ---------- */
 
 .icon-link {

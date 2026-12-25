@@ -23,7 +23,7 @@ const ARTIST_LINKS = {
   youtube:      "https://www.youtube.com/@tyndalla",                           // kanał YouTube
   youtubeMusic: "https://music.youtube.com/channel/UCsPyuC9DOL0tX9XxvUhuzqQ",  // profil w YouTube Music
   appleMusic:   "https://music.apple.com/pl/artist/tyndalla/6834939927",       // profil w Apple Music
-  tidal:        "https://tidal.com/artist/tyndalla/90215708",                  // profil w Tidal
+  tidal:        "",                                                            // profil w Tidal (ukryty: poprzedni link zwracał 404)
   deezer:       "https://www.deezer.com/artist/428366641",                     // profil w Deezer
   tiktok:       "https://www.tiktok.com/@tyndalla",                            // profil TikTok
   instagram:    "https://www.instagram.com/tyndalla.music/"                    // profil Instagram

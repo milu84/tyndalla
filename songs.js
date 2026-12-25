@@ -33,8 +33,8 @@ const ARTIST_LINKS = {
 const ALBUM = {
   title: "Cisza pęka",
   releaseDate: "2026-12-25",
-  spotify: "",    // link do albumu na Spotify
-  youtube: ""     // link do playlisty albumu na YouTube
+  spotify: "https://open.spotify.com/album/4cOXEmnUSQEzosCWiwtHc9",    // link do albumu na Spotify
+  youtube: "https://www.youtube.com/playlist?list=PLCw6_T48JoZ8"       // link do playlisty albumu na YouTube
 };
 
 /* Utwory — w kolejności na płycie */
@@ -49,10 +49,10 @@ const SONGS = [
     desc: "Kilka metrów światła w ciemności – i cały świat na końcu drogi." },
   { title: "Zawsze obok",     releaseDate: "2026-12-18", spotify: "https://open.spotify.com/track/5Z21y6tiss7eotUZ45nwPb", youtube: "https://www.youtube.com/watch?v=7sBXqIIl-V4",
     desc: "Są słowa, które przychodzą za późno. I obecność, która nie odchodzi." },
-  { title: "Klepsydra",       releaseDate: "2026-12-25", spotify: "", youtube: "https://www.youtube.com/watch?v=y57em2BjGnY",
+  { title: "Klepsydra",       releaseDate: "2026-12-25", spotify: "https://open.spotify.com/track/4QgetCVc2dw0y4wkALTayc", youtube: "https://www.youtube.com/watch?v=y57em2BjGnY",
     desc: "Jedna sekunda na mokrym asfalcie i piasek, który zaczął spadać inaczej." },
-  { title: "42195",           releaseDate: "2026-12-25", spotify: "", youtube: "https://www.youtube.com/watch?v=lO4Yuwrnlkg",
+  { title: "42195",           releaseDate: "2026-12-25", spotify: "https://open.spotify.com/track/6lz0D3W7vOFiuMdbbgfK2t", youtube: "https://www.youtube.com/watch?v=lO4Yuwrnlkg",
     desc: "Na starcie biegniesz nogami. Na mecie – tym, kim jesteś." },
-  { title: "Cisza pęka",      releaseDate: "2026-12-25", spotify: "", youtube: "https://www.youtube.com/watch?v=ZaEKkE6mamw",
+  { title: "Cisza pęka",      releaseDate: "2026-12-25", spotify: "https://open.spotify.com/track/44McBJ0H9gTEWZyWfXbMg2", youtube: "https://www.youtube.com/watch?v=ZaEKkE6mamw",
     desc: "Znam to „nic”. Sam je nosiłem." }
 ];

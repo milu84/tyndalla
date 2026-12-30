@@ -320,6 +320,9 @@ a { color: inherit; }
 .track.is-upcoming .track__num,
 .track.is-upcoming .track__date { color: #7E7E7E; }
 
+/* singiel bez ogłoszonego tytułu */
+.track.is-untitled .track__title { font-weight: 300; font-style: italic; }
+
 .track.is-next {
   background: linear-gradient(90deg, transparent, rgba(232, 195, 138, .06), transparent);
 }

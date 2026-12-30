@@ -7,7 +7,8 @@
      Premiera następuje o północy (00:00) czasu polskiego (Europe/Warsaw).
    • Linki wklejaj w całości, razem z "https://".
    • Pusty link ("") = ikona nie zostanie wyświetlona.
-   • Kolejność utworów na stronie = kolejność w tablicy SONGS.
+   • Kolejność utworów na stronie = kolejność w tablicach SONGS (album) i SINGLES (nowe single).
+   • Pusty tytuł ("") w SINGLES = wiersz „w przygotowaniu” z samą datą.
    • desc = krótki opis utworu w dymku po najechaniu na wiersz (pusty = brak dymka).
 
    Klucze ARTIST_LINKS:
@@ -55,4 +56,18 @@ const SONGS = [
     desc: "Na starcie biegniesz nogami. Na mecie – tym, kim jesteś." },
   { title: "Cisza pęka",      releaseDate: "2026-12-25", spotify: "https://open.spotify.com/track/44McBJ0H9gTEWZyWfXbMg2", youtube: "https://www.youtube.com/watch?v=ZaEKkE6mamw",
     desc: "Znam to „nic”. Sam je nosiłem." }
+];
+
+/* Nowe single po albumie — premiera w ostatni piątek miesiąca */
+const SINGLES = [
+  { title: "Zobacz mnie",     releaseDate: "2027-01-29", spotify: "", youtube: "",
+    desc: "Sto osób obok i jedno pytanie: kim jestem, kiedy nikt nie patrzy?" },
+  { title: "Balast",          releaseDate: "2027-02-26", spotify: "", youtube: "",
+    desc: "Im mocniej oddycham, tym mniej mam powietrza – aż w końcu otwieram dłoń." },
+  { title: "Dwanaście minut", releaseDate: "2027-03-26", spotify: "", youtube: "",
+    desc: "Im dalej od was jestem, tym wyraźniej was widzę – zostawcie światło w kuchni." },
+  { title: "Wołacz",          releaseDate: "2027-04-30", spotify: "", youtube: "",
+    desc: "Ja, mnie, mi, o mnie – a wystarczyło zapytać: jak on miał na imię?" },
+  { title: "",                releaseDate: "2027-05-28", spotify: "", youtube: "", desc: "" },
+  { title: "",                releaseDate: "2027-06-25", spotify: "", youtube: "", desc: "" }
 ];

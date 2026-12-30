@@ -1,6 +1,6 @@
 /* =========================================================================
    TYNDALLA — logika strony
-   Dane pochodzą z songs.js (ARTIST_LINKS, ALBUM, SONGS).
+   Dane pochodzą z songs.js (ARTIST_LINKS, ALBUM, SONGS, SINGLES).
    ========================================================================= */
 (function () {
   "use strict";
@@ -108,6 +108,7 @@
   var artist = typeof ARTIST_LINKS === "object" ? ARTIST_LINKS : {};
   var album = typeof ALBUM === "object" ? ALBUM : {};
   var songs = Array.isArray(typeof SONGS !== "undefined" ? SONGS : null) ? SONGS : [];
+  var singles = Array.isArray(typeof SINGLES !== "undefined" ? SINGLES : null) ? SINGLES : [];
 
   /* ---------- Album ---------- */
 
@@ -126,10 +127,9 @@
     }
   }
 
-  /* ---------- Lista utworów ---------- */
+  /* ---------- Listy utworów (album i nowe single) ---------- */
 
-  var list = document.querySelector("[data-tracklist]");
-  if (list) {
+  function renderTracks(list, songs, idPrefix) {
     // Najbliższa przyszła data premiery (może dotyczyć kilku utworów).
     var nextDate = null;
     songs.forEach(function (s) {
@@ -142,7 +142,7 @@
       var num = String(i + 1).padStart(2, "0");
       var released = s.releaseDate ? isReleased(s.releaseDate, today) : false;
       var isNext = !released && s.releaseDate === nextDate;
-      var cls = "track reveal" + (released ? " is-released" : " is-upcoming") + (isNext ? " is-next" : "");
+      var cls = "track reveal" + (released ? " is-released" : " is-upcoming") + (isNext ? " is-next" : "") + (s.title ? "" : " is-untitled");
       var links;
       if (released) {
         links =
@@ -154,12 +154,13 @@
         links = '<span class="label">wkrótce</span>';
       }
       var hasDesc = !!(s.desc && String(s.desc).trim());
-      var descId = "track-desc-" + (i + 1);
+      var descId = idPrefix + (i + 1);
+      var hasTitle = !!(s.title && String(s.title).trim());
       return (
         '<li class="' + cls + (hasDesc ? " has-desc" : "") + '"' +
           (hasDesc ? ' tabindex="0" aria-describedby="' + descId + '"' : "") + ">" +
           '<span class="track__num" aria-hidden="true">' + num + "</span>" +
-          '<span class="track__title">' + esc(s.title) + "</span>" +
+          '<span class="track__title">' + (hasTitle ? esc(s.title) : "w przygotowaniu") + "</span>" +
           (hasDesc ? '<span class="track__desc" role="tooltip" id="' + descId + '">' + esc(s.desc) + "</span>" : "") +
           '<span class="track__meta">' +
             '<time class="track__date" datetime="' + esc(s.releaseDate || "") + '">' + esc(fmt(s.releaseDate || "")) + "</time>" +
@@ -182,6 +183,15 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") list.querySelectorAll(".track.is-open").forEach(function (r) { r.classList.remove("is-open"); });
     });
+  }
+
+  var list = document.querySelector("[data-tracklist]");
+  if (list) renderTracks(list, songs, "track-desc-");
+
+  var singlesList = document.querySelector("[data-singles]");
+  if (singlesList) {
+    if (singles.length) renderTracks(singlesList, singles, "single-desc-");
+    else singlesList.closest("section").hidden = true;
   }
 
   /* ---------- Słuchaj ---------- */

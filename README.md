@@ -28,6 +28,9 @@ Otwórz `songs.js` w dowolnym edytorze (można też bezpośrednio na github.com 
 
 Przed premierą utwór jest przygaszony z etykietą „wkrótce”, a najbliższa premiera (wszystkie utwory z tą samą najbliższą datą) dostaje etykietę „następny · data”.
 
+**Nowe single** (`SINGLES`) — ten sam format co `SONGS`, osobna sekcja pod albumem. Pusty `title` = wiersz „w przygotowaniu” z samą datą;
+`desc` = zdanie w dymku. W dniu premiery wystarczy wkleić linki. Pusta tablica ukrywa całą sekcję.
+
 **Album** (`ALBUM`) — `title`, `releaseDate`, `spotify` (link do albumu), `youtube` (link do playlisty).
 Do dnia premiery albumu pod okładką widać „premiera albumu · data”, potem ikony (tylko te z niepustym linkiem).
 

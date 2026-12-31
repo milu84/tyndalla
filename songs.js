@@ -64,10 +64,10 @@ const SINGLES = [
     desc: "Sto osób obok i jedno pytanie: kim jestem, kiedy nikt nie patrzy?" },
   { title: "Balast",          releaseDate: "2027-02-26", spotify: "", youtube: "",
     desc: "Im mocniej oddycham, tym mniej mam powietrza – aż w końcu otwieram dłoń." },
-  { title: "Dwanaście minut", releaseDate: "2027-03-26", spotify: "", youtube: "",
-    desc: "Im dalej od was jestem, tym wyraźniej was widzę – zostawcie światło w kuchni." },
-  { title: "Wołacz",          releaseDate: "2027-04-30", spotify: "", youtube: "",
+  { title: "Wołacz",          releaseDate: "2027-03-26", spotify: "", youtube: "",
     desc: "Ja, mnie, mi, o mnie – a wystarczyło zapytać: jak on miał na imię?" },
+  { title: "Dwanaście minut", releaseDate: "2027-04-30", spotify: "", youtube: "",
+    desc: "Im dalej od was jestem, tym wyraźniej was widzę – zostawcie światło w kuchni." },
   { title: "",                releaseDate: "2027-05-28", spotify: "", youtube: "", desc: "" },
   { title: "",                releaseDate: "2027-06-25", spotify: "", youtube: "", desc: "" }
 ];
